@@ -66,10 +66,6 @@ export function VehicleCard({ vehicle }: { vehicle: VehicleWithPhotos }) {
           />
           <DetailRow label={t('receiver')} value={displayText(vehicle.receiver)} />
           <DetailRow
-            label={t('shippingLine')}
-            value={displayText(vehicle.shipping_line)}
-          />
-          <DetailRow
             label={t('total')}
             value={formatCurrency(vehicle.total_amount)}
           />

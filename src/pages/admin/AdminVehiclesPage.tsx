@@ -114,9 +114,8 @@ const FIELD_GROUPS: { heading: string; fields: FieldSpec[] }[] = [
   {
     heading: 'Car information',
     fields: [
-      { key: 'total_amount', label: 'Total amount (USD)', kind: 'money' },
       { key: 'paid', label: 'Paid (USD)', kind: 'money' },
-      { key: 'final_price', label: 'Final price (USD)', kind: 'money' },
+      { key: 'final_price', label: 'Price (USD)', kind: 'money' },
       { key: 'auction_penalty', label: 'Auction penalty (USD)', kind: 'money' },
     ],
   },
@@ -345,6 +344,9 @@ export function AdminVehiclesPage() {
       */
       patch[key] = raw === '' ? (NULLABLE_MONEY.has(key) ? null : '0') : raw
     }
+
+    // One price input: debt is total_amount - paid, so total follows final_price.
+    patch.total_amount = patch.final_price ?? '0'
 
     patch.location =
       editFields.location === NO_LOCATION ? null : editFields.location

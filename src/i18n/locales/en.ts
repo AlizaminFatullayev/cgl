@@ -314,7 +314,7 @@ export const en = {
     detailsSubtitle:
       'New vehicles start at status “At Auction”. Only our staff can move a vehicle to the next status.',
     year: 'Year',
-    make: 'Make',
+    make: 'Car (year, make, model)',
     model: 'Model',
     lotNumber: 'Lot number',
     containerNumber: 'Container number',

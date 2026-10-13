@@ -72,43 +72,30 @@ const EDITABLE_COLUMNS = [
   'container_number',
   'booking_number',
   'receiver',
-  'shipping_line',
   'notes',
 ] as const
 
 const optionalText = (max: number) => z.string().trim().max(max).optional()
 
 const vehicleSchema = z.object({
-  year: z
-    .string()
-    .trim()
-    .refine(
-      (v) => v === '' || (/^\d{4}$/.test(v) && Number(v) >= 1900 && Number(v) <= 2100),
-      'vYear',
-    ),
-  make: optionalText(80),
-  model: optionalText(80),
+  make: optionalText(160),
   vin: z.string().trim().refine((v) => v === '' || v.length <= 17, 'vVin'),
   lot_number: optionalText(50),
   container_number: optionalText(50),
   booking_number: optionalText(50),
   receiver: optionalText(120),
-  shipping_line: optionalText(120),
   notes: optionalText(2000),
 })
 
 type VehicleValues = z.infer<typeof vehicleSchema>
 
 const EMPTY_VALUES: VehicleValues = {
-  year: '',
   make: '',
-  model: '',
   vin: '',
   lot_number: '',
   container_number: '',
   booking_number: '',
   receiver: '',
-  shipping_line: '',
   notes: '',
 }
 
@@ -121,15 +108,12 @@ function nullIfBlank(value: string | undefined): string | null {
 /** Row -> form values. Every column is nullable; the form wants strings. */
 function toFormValues(vehicle: Vehicle): VehicleValues {
   return {
-    year: vehicle.year === null ? '' : String(vehicle.year),
-    make: vehicle.make ?? '',
-    model: vehicle.model ?? '',
+    make: vehicleTitle(vehicle),
     vin: vehicle.vin ?? '',
     lot_number: vehicle.lot_number ?? '',
     container_number: vehicle.container_number ?? '',
     booking_number: vehicle.booking_number ?? '',
     receiver: vehicle.receiver ?? '',
-    shipping_line: vehicle.shipping_line ?? '',
     notes: vehicle.notes ?? '',
   }
 }
@@ -137,15 +121,15 @@ function toFormValues(vehicle: Vehicle): VehicleValues {
 /** The columns the customer owns, as a patch. Nothing else is ever sent. */
 function toEditablePatch(values: VehicleValues): Record<string, unknown> {
   const patch: Record<string, unknown> = {
-    year: values.year === '' ? null : Number(values.year),
+    // One free-text car field; year/model are folded into it.
+    year: null,
     make: nullIfBlank(values.make),
-    model: nullIfBlank(values.model),
+    model: null,
     vin: nullIfBlank(values.vin)?.toUpperCase() ?? null,
     lot_number: nullIfBlank(values.lot_number),
     container_number: nullIfBlank(values.container_number),
     booking_number: nullIfBlank(values.booking_number),
     receiver: nullIfBlank(values.receiver),
-    shipping_line: nullIfBlank(values.shipping_line),
     notes: nullIfBlank(values.notes),
   }
 
@@ -615,11 +599,7 @@ export function VehicleFormPage() {
           </CardHeader>
 
           <CardContent className="space-y-5">
-            <div className="grid gap-4 sm:grid-cols-3">
-              {textField('year', t('year'), '2021')}
-              {textField('make', t('make'), 'Toyota')}
-              {textField('model', t('model'), 'Camry')}
-            </div>
+            {textField('make', t('make'), '2021 Toyota Camry')}
 
             <div className="grid gap-4 sm:grid-cols-2">
               {textField('vin', t('vin'), '1HGCM82633A004352')}
@@ -627,7 +607,6 @@ export function VehicleFormPage() {
               {textField('container_number', t('containerNumber'))}
               {textField('booking_number', t('bookingNumber'))}
               {textField('receiver', t('receiver'))}
-              {textField('shipping_line', t('shippingLine'))}
 
               {/*
                 The total is DISPLAYED, never typed. Debt is total_amount -
