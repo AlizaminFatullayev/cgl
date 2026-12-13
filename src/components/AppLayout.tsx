@@ -28,15 +28,15 @@ export function AppLayout() {
   // Tighter padding below xl: az/ru labels are longer than the English ones.
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
-      'transition-smooth rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap xl:px-4',
+      'transition-smooth rounded-full px-3 py-2 text-[0.8125rem] font-normal whitespace-nowrap xl:px-4',
       isActive
-        ? 'bg-accent text-accent-foreground'
-        : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground',
+        ? 'text-foreground font-medium'
+        : 'text-muted-foreground hover:text-foreground',
     )
 
   return (
     <div className="min-h-svh">
-      <header className="border-border/60 bg-background/80 sticky top-0 z-50 w-full border-b backdrop-blur-xl">
+      <header className="border-border/50 bg-background/72 sticky top-0 z-50 w-full border-b backdrop-saturate-180 backdrop-blur-2xl">
         <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-1 px-4 py-3">
           {/* Links back to the public site, which now owns "/". */}
           <Link to="/" className="mr-4 flex items-center">

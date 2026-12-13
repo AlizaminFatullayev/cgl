@@ -77,32 +77,36 @@ export function HomePage() {
       <section className="bg-gradient-hero relative overflow-hidden">
         {/*
           TODO(content): the client still owes us the hero background image.
-          Until it arrives this is gradient-only -- drop the photo in as an
-          <img> layered under this content, with the gradient kept on top for
-          text contrast.
+          Until it arrives the hero is typography-only.
         */}
         <div
           aria-hidden="true"
-          className="bg-primary-glow/30 pointer-events-none absolute -top-32 -right-32 size-96 rounded-full blur-3xl"
+          className="bg-primary-glow/10 pointer-events-none absolute left-1/2 -top-48 size-[48rem] -translate-x-1/2 rounded-full blur-3xl"
         />
-        <div className="relative container mx-auto px-4 py-24 sm:px-6">
-          <div className="max-w-3xl space-y-6">
-            <span className="bg-primary-foreground/15 text-primary-foreground inline-flex rounded-full px-4 py-2 text-sm font-medium backdrop-blur-sm">
+        <div className="relative container mx-auto px-4 pt-24 pb-20 text-center sm:px-6 sm:pt-32 sm:pb-28">
+          <div className="mx-auto max-w-4xl space-y-7">
+            <p className="animate-fade-up text-primary text-lg font-semibold tracking-tight">
               {t('heroBadge')}
-            </span>
-            <h1 className="text-primary-foreground text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            </p>
+            <h1
+              className="animate-fade-up text-5xl font-semibold tracking-tighter text-balance sm:text-7xl lg:text-8xl"
+              style={{ animationDelay: '120ms' }}
+            >
               {t('heroTitle')}
             </h1>
-            <p className="text-primary-foreground/90 max-w-2xl text-lg">
+            <p
+              className="animate-fade-up text-muted-foreground mx-auto max-w-2xl text-xl text-balance sm:text-2xl"
+              style={{ animationDelay: '240ms' }}
+            >
               {t('heroSubtitle')}
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div
+              className="animate-fade-up flex flex-wrap justify-center gap-3 pt-4"
+              style={{ animationDelay: '360ms' }}
+            >
               <Link
                 to="/tracking"
-                className={cn(
-                  buttonVariants({ size: 'lg' }),
-                  'bg-card text-primary hover:bg-card/90 shadow-soft h-11 rounded-full px-6 md:h-9',
-                )}
+                className={cn(buttonVariants({ size: 'lg' }), 'px-7')}
               >
                 <Search className="size-4" />
                 {t('trackVin')}
@@ -110,42 +114,45 @@ export function HomePage() {
               <Link
                 to="/calculator"
                 className={cn(
-                  buttonVariants({ variant: 'outline', size: 'lg' }),
-                  'border-primary-foreground/40 text-primary-foreground h-11 rounded-full bg-transparent px-6 hover:bg-white/10 hover:text-white md:h-9',
+                  buttonVariants({ variant: 'secondary', size: 'lg' }),
+                  'px-7',
                 )}
               >
                 <Calculator className="size-4" />
                 {t('calculateShipping')}
               </Link>
             </div>
-
-            <dl className="grid max-w-lg grid-cols-3 gap-6 pt-8">
-              {HERO_STATS.map((stat) => (
-                <div key={stat.key}>
-                  <dt className="sr-only">{t(stat.key)}</dt>
-                  <dd>
-                    <span className="text-primary-foreground block text-3xl font-bold tabular-nums">
-                      {stat.value}
-                    </span>
-                    <span className="text-primary-foreground/80 text-sm">
-                      {t(stat.key)}
-                    </span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
+
+          <dl
+            className="animate-fade-up mx-auto mt-20 grid max-w-3xl grid-cols-3 gap-6"
+            style={{ animationDelay: '480ms' }}
+          >
+            {HERO_STATS.map((stat) => (
+              <div key={stat.key}>
+                <dt className="sr-only">{t(stat.key)}</dt>
+                <dd>
+                  <span className="block text-4xl font-semibold tracking-tighter tabular-nums sm:text-6xl">
+                    {stat.value}
+                  </span>
+                  <span className="text-muted-foreground text-sm sm:text-base">
+                    {t(stat.key)}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
       {/* 2. DEALER BANNER */}
       <Section narrow>
-        <div className="bg-gradient-primary shadow-elegant rounded-3xl p-8 md:p-10">
+        <div className="bg-gradient-primary rounded-[2rem] p-8 md:p-14">
           <div className="space-y-2">
-            <p className="text-primary-foreground/90 text-xs font-semibold tracking-wide uppercase sm:text-sm">
+            <p className="text-primary-glow text-sm font-semibold sm:text-base">
               {t('dealersEyebrow')}
             </p>
-            <h2 className="text-primary-foreground text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="text-primary-foreground text-3xl font-semibold tracking-tight sm:text-5xl">
               {t('dealersTitle')}
             </h2>
           </div>
@@ -173,10 +180,10 @@ export function HomePage() {
           {WHY_US.map((item) => (
             <Card
               key={item.key}
-              className="border-border/60 shadow-soft transition-smooth hover:shadow-elegant"
+              className="bg-secondary ring-0 shadow-none transition-smooth hover:shadow-elegant hover:-translate-y-1"
             >
               <CardHeader>
-                <span className="bg-accent text-accent-foreground mb-1 flex size-10 items-center justify-center rounded-xl">
+                <span className="bg-accent text-primary mb-2 flex size-12 items-center justify-center rounded-2xl">
                   <item.icon className="size-5" />
                 </span>
                 <CardTitle className="text-base">
@@ -197,10 +204,10 @@ export function HomePage() {
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, index) => (
             <li key={step.key}>
-              <Card className="border-border/60 shadow-soft transition-smooth hover:shadow-elegant h-full">
+              <Card className="bg-card ring-0 shadow-none transition-smooth hover:shadow-elegant hover:-translate-y-1 h-full">
                 <CardHeader>
                   <div className="mb-1 flex items-center gap-3">
-                    <span className="bg-gradient-primary text-primary-foreground flex size-10 items-center justify-center rounded-xl text-base font-bold">
+                    <span className="bg-foreground text-background flex size-10 items-center justify-center rounded-full text-base font-semibold">
                       {index + 1}
                     </span>
                     <step.icon
@@ -231,7 +238,7 @@ export function HomePage() {
           {REVIEWS.map((review) => (
             <Card
               key={review.key}
-              className="border-border/60 shadow-soft transition-smooth hover:shadow-elegant"
+              className="bg-secondary ring-0 shadow-none transition-smooth hover:shadow-elegant hover:-translate-y-1"
             >
               <CardContent className="space-y-4 pt-6">
                 <Quote

@@ -32,7 +32,7 @@ export function VehicleCard({ vehicle }: { vehicle: VehicleWithPhotos }) {
   const title = vehicleTitle(vehicle)
 
   return (
-    <Card className="border-border/60 shadow-soft transition-smooth hover:shadow-elegant">
+    <Card className="bg-secondary ring-0 shadow-none transition-smooth hover:shadow-elegant hover:-translate-y-1">
       <CardHeader>
         <div className="flex items-start justify-between gap-3">
           <CardTitle className="text-base">{title}</CardTitle>

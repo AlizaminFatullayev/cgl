@@ -28,7 +28,7 @@ export function SiteFooter() {
   const { t } = useTranslation(['footer', 'nav', 'common'])
 
   return (
-    <footer className="border-border bg-gradient-subtle border-t">
+    <footer className="border-border bg-secondary border-t">
       <div className="container mx-auto px-4 py-16 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
@@ -52,7 +52,7 @@ export function SiteFooter() {
                   <Link
                     to={link.to}
                     /* min-h-11 gives a 44px tap target on phones only. */
-                    className="text-muted-foreground hover:text-primary transition-smooth inline-flex min-h-11 items-center text-sm md:min-h-0"
+                    className="text-muted-foreground hover:text-foreground transition-smooth inline-flex min-h-11 items-center text-sm md:min-h-0"
                   >
                     {t(link.key)}
                   </Link>
@@ -74,7 +74,7 @@ export function SiteFooter() {
                   <Link
                     to={link.to}
                     /* min-h-11 gives a 44px tap target on phones only. */
-                    className="text-muted-foreground hover:text-primary transition-smooth inline-flex min-h-11 items-center text-sm md:min-h-0"
+                    className="text-muted-foreground hover:text-foreground transition-smooth inline-flex min-h-11 items-center text-sm md:min-h-0"
                   >
                     {t(link.key)}
                   </Link>
@@ -92,7 +92,7 @@ export function SiteFooter() {
                 <li key={phone}>
                   <a
                     href={`tel:${phone}`}
-                    className="text-muted-foreground hover:text-primary transition-smooth flex min-h-11 items-center gap-2 text-sm md:min-h-0"
+                    className="text-muted-foreground hover:text-foreground transition-smooth flex min-h-11 items-center gap-2 text-sm md:min-h-0"
                   >
                     <Phone className="size-3.5 shrink-0" aria-hidden="true" />
                     {phone}

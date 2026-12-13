@@ -27,7 +27,7 @@ export function ServicesPage() {
         {SERVICES.map((service) => (
           <Card
             key={service.key}
-            className="border-border/60 shadow-soft transition-smooth hover:shadow-elegant"
+            className="bg-secondary ring-0 shadow-none transition-smooth hover:shadow-elegant hover:-translate-y-1"
           >
             <CardHeader>
               <span className="bg-accent text-accent-foreground mb-1 flex size-10 items-center justify-center rounded-xl">
