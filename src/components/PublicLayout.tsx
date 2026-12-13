@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/auth/use-auth'
 import { HeaderLogo } from '@/components/Logo'
@@ -6,6 +6,7 @@ import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { MobileNav } from '@/components/MobileNav'
 import { buttonVariants } from '@/components/ui/button'
 import { SiteFooter } from '@/components/SiteFooter'
+import { ScrollProgress } from '@/components/ScrollProgress'
 import { cn } from '@/lib/utils'
 
 /** `key` indexes into the nav namespace; the label itself is translated. */
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
 
 export function PublicLayout() {
   const { session } = useAuth()
+  const { pathname } = useLocation()
   const { t } = useTranslation(['nav', 'common'])
 
   // Pills: the original's nav chips -- rounded-full, subtle tint when active.
@@ -35,6 +37,7 @@ export function PublicLayout() {
 
   return (
     <div className="flex min-h-svh flex-col">
+      <ScrollProgress />
       <header className="border-border/50 bg-background/72 sticky top-0 z-50 w-full border-b backdrop-saturate-180 backdrop-blur-2xl">
         <nav className="container mx-auto flex flex-wrap items-center gap-1 px-4 py-3 sm:px-6">
           <Link to="/" className="mr-4 flex min-h-11 items-center md:min-h-0">
@@ -104,7 +107,7 @@ export function PublicLayout() {
         and tinted bands that must span the viewport. Each page supplies its
         own `container mx-auto px-4 sm:px-6` inside <Section>.
       */}
-      <main className="w-full flex-1">
+      <main key={pathname} className="animate-fade-up w-full flex-1">
         <Outlet />
       </main>
 
