@@ -22,6 +22,11 @@ import {
 } from '@/components/ui/accordion'
 import { ContactForm } from '@/components/ContactForm'
 import { Eyebrow, Section, SectionHeading } from '@/components/Section'
+import { CountUp } from '@/components/CountUp'
+import { ParallaxHero } from '@/components/ParallaxHero'
+import { Reveal } from '@/components/Reveal'
+import { SectionNav } from '@/components/SectionNav'
+import { StickySteps } from '@/components/StickySteps'
 import { PHONE_NUMBERS } from '@/components/SiteFooter'
 import { cn } from '@/lib/utils'
 
@@ -74,16 +79,7 @@ export function HomePage() {
   return (
     <>
       {/* 1. HERO */}
-      <section className="bg-gradient-hero relative overflow-hidden">
-        {/*
-          TODO(content): the client still owes us the hero background image.
-          Until it arrives the hero is typography-only.
-        */}
-        <div
-          aria-hidden="true"
-          className="bg-primary-glow/10 pointer-events-none absolute left-1/2 -top-48 size-[48rem] -translate-x-1/2 rounded-full blur-3xl"
-        />
-        <div className="relative container mx-auto px-4 pt-24 pb-20 text-center sm:px-6 sm:pt-32 sm:pb-28">
+      <ParallaxHero>
           <div className="mx-auto max-w-4xl space-y-7">
             <p className="animate-fade-up text-primary text-lg font-semibold tracking-tight">
               {t('heroBadge')}
@@ -133,7 +129,7 @@ export function HomePage() {
                 <dt className="sr-only">{t(stat.key)}</dt>
                 <dd>
                   <span className="block text-4xl font-semibold tracking-tighter tabular-nums sm:text-6xl">
-                    {stat.value}
+                    <CountUp value={stat.value} />
                   </span>
                   <span className="text-muted-foreground text-sm sm:text-base">
                     {t(stat.key)}
@@ -142,55 +138,87 @@ export function HomePage() {
               </div>
             ))}
           </dl>
-        </div>
-      </section>
+      </ParallaxHero>
 
-      {/* 2. DEALER BANNER */}
-      <Section narrow>
-        <div className="bg-gradient-primary rounded-[2rem] p-8 md:p-14">
-          <div className="space-y-2">
-            <p className="text-primary-glow text-sm font-semibold sm:text-base">
-              {t('dealersEyebrow')}
-            </p>
-            <h2 className="text-primary-foreground text-3xl font-semibold tracking-tight sm:text-5xl">
-              {t('dealersTitle')}
-            </h2>
-          </div>
+      <SectionNav
+        items={[
+          { id: 'dealers', label: t('dealersEyebrow') },
+          { id: 'steps', label: t('stepsEyebrow') },
+          { id: 'reviews', label: t('reviewsEyebrow') },
+          { id: 'faq', label: t('faqEyebrow') },
+          { id: 'contact', label: t('contactEyebrow') },
+        ]}
+      />
 
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {WAIVED_FEES.map((fee) => (
-              <li
-                key={fee.key}
-                className="bg-primary-foreground/15 text-primary-foreground inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium backdrop-blur-sm"
-              >
-                {t(fee.key)}
-                <s className="text-primary-foreground/70">{fee.amount}</s>
-                <span aria-hidden="true">→</span>
-                <span className="font-bold">0$</span>
+      {/* 2. DEALER BANNER -- full-bleed dark section for light/dark contrast */}
+      <section id="dealers" className="scroll-mt-32 bg-black text-white">
+        <div className="container mx-auto px-4 py-24 sm:px-6 sm:py-32">
+          <Reveal>
+            <div className="mx-auto max-w-4xl space-y-5 text-center">
+              <p className="text-primary-glow text-lg font-semibold">
+                {t('dealersEyebrow')}
+              </p>
+              <h2 className="text-5xl font-semibold tracking-tighter text-balance sm:text-7xl">
+                {t('dealersTitle')}
+              </h2>
+            </div>
+          </Reveal>
+          <ul className="mx-auto mt-14 flex max-w-4xl flex-wrap justify-center gap-3">
+            {WAIVED_FEES.map((fee, i) => (
+              <li key={fee.key}>
+                <Reveal delay={i * 70}>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-medium backdrop-blur-xl ring-1 ring-white/10">
+                    {t(fee.key)}
+                    <s className="text-white/50">{fee.amount}</s>
+                    <span aria-hidden="true">→</span>
+                    <span className="text-primary-glow font-bold">0$</span>
+                  </span>
+                </Reveal>
               </li>
             ))}
           </ul>
         </div>
-      </Section>
+      </section>
 
-      {/* 3. WHY US */}
+      {/* 3. WHY US -- bento grid */}
       <Section>
         <Eyebrow>{t('whyEyebrow')}</Eyebrow>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {WHY_US.map((item) => (
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
+          {WHY_US.map((item, i) => (
             <Card
               key={item.key}
-              className="bg-secondary ring-0 shadow-none transition-smooth hover:shadow-elegant hover:-translate-y-1"
+              className={cn(
+                'transition-smooth group bg-secondary ring-0 shadow-none hover:-translate-y-1 hover:shadow-elegant',
+                i === 0 &&
+                  'bg-foreground text-background sm:col-span-2 lg:col-span-2 lg:row-span-2 lg:justify-end lg:p-4',
+                i === 3 && 'sm:col-span-2 lg:col-span-1',
+              )}
             >
               <CardHeader>
-                <span className="bg-accent text-primary mb-2 flex size-12 items-center justify-center rounded-2xl">
-                  <item.icon className="size-5" />
+                <span
+                  className={cn(
+                    'mb-2 flex size-12 items-center justify-center rounded-2xl transition-transform duration-500 group-hover:scale-110',
+                    i === 0
+                      ? 'bg-white/10 text-white'
+                      : 'bg-accent text-primary',
+                  )}
+                >
+                  <item.icon className="size-6" />
                 </span>
-                <CardTitle className="text-base">
+                <CardTitle
+                  className={cn(
+                    i === 0 ? 'text-3xl sm:text-5xl' : 'text-lg',
+                    'tracking-tighter',
+                  )}
+                >
                   {t(`${item.key}Title`)}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-muted-foreground text-sm">
+              <CardContent
+                className={cn(
+                  i === 0 ? 'text-white/70 text-lg' : 'text-muted-foreground text-sm',
+                )}
+              >
                 {t(`${item.key}Body`)}
               </CardContent>
             </Card>
@@ -198,54 +226,44 @@ export function HomePage() {
         </div>
       </Section>
 
-      {/* 4. HOW IT WORKS */}
-      <Section tinted>
-        <SectionHeading eyebrow={t('stepsEyebrow')} title={t('stepsTitle')} />
-        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map((step, index) => (
-            <li key={step.key}>
-              <Card className="bg-card ring-0 shadow-none transition-smooth hover:shadow-elegant hover:-translate-y-1 h-full">
-                <CardHeader>
-                  <div className="mb-1 flex items-center gap-3">
-                    <span className="bg-foreground text-background flex size-10 items-center justify-center rounded-full text-base font-semibold">
-                      {index + 1}
-                    </span>
-                    <step.icon
-                      className="text-muted-foreground size-5"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <CardTitle className="text-base">
-                    {t(`${step.key}Title`)}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="text-muted-foreground text-sm">
-                  {t(`${step.key}Body`)}
-                </CardContent>
-              </Card>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      {/* 4. HOW IT WORKS -- sticky scroll storytelling */}
+      <section id="steps" className="bg-secondary scroll-mt-32">
+        <div className="container mx-auto px-4 py-24 sm:px-6 sm:py-28">
+          <SectionHeading eyebrow={t('stepsEyebrow')} title={t('stepsTitle')} />
+          <div className="mt-12">
+            <StickySteps
+              steps={STEPS.map((step) => ({
+                icon: step.icon,
+                title: t(`${step.key}Title`),
+                body: t(`${step.key}Body`),
+              }))}
+            />
+          </div>
+        </div>
+      </section>
 
-      {/* 5. REVIEWS */}
-      <Section>
-        <SectionHeading
-          eyebrow={t('reviewsEyebrow')}
-          title={t('reviewsTitle')}
-        />
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+      {/* 5. REVIEWS -- horizontal snap carousel */}
+      <section id="reviews" className="scroll-mt-32">
+        <div className="container mx-auto px-4 pt-24 sm:px-6 sm:pt-28">
+          <Reveal>
+            <SectionHeading
+              eyebrow={t('reviewsEyebrow')}
+              title={t('reviewsTitle')}
+            />
+          </Reveal>
+        </div>
+        <div className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-24 [scrollbar-width:none] sm:px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] sm:pb-28 [&::-webkit-scrollbar]:hidden">
           {REVIEWS.map((review) => (
             <Card
               key={review.key}
-              className="bg-secondary ring-0 shadow-none transition-smooth hover:shadow-elegant hover:-translate-y-1"
+              className="bg-secondary w-[85%] shrink-0 snap-center ring-0 shadow-none sm:w-[28rem]"
             >
-              <CardContent className="space-y-4 pt-6">
+              <CardContent className="space-y-6 py-4">
                 <Quote
-                  className="text-primary size-6 opacity-40"
+                  className="text-primary size-7 opacity-50"
                   aria-hidden="true"
                 />
-                <blockquote className="text-foreground">
+                <blockquote className="text-foreground text-xl leading-snug font-medium tracking-tight">
                   “{t(review.key)}”
                 </blockquote>
                 <footer className="text-muted-foreground text-sm">
@@ -259,10 +277,10 @@ export function HomePage() {
             </Card>
           ))}
         </div>
-      </Section>
+      </section>
 
       {/* 6. FAQ */}
-      <Section tinted>
+      <Section tinted id="faq" className="scroll-mt-32">
         <SectionHeading eyebrow={t('faqEyebrow')} title={t('faqTitle')} centered />
         <Accordion className="mx-auto mt-10 max-w-3xl">
           {FAQ.map((key) => (
@@ -277,7 +295,7 @@ export function HomePage() {
       </Section>
 
       {/* 7. CONTACT */}
-      <Section>
+      <Section id="contact" className="scroll-mt-32">
         <SectionHeading
           eyebrow={t('contactEyebrow')}
           title={t('contactTitle')}
