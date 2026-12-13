@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Reveal } from '@/components/Reveal'
 import { cn } from '@/lib/utils'
 
 /**
@@ -17,7 +18,7 @@ export function Eyebrow({
   return (
     <p
       className={cn(
-        'text-xs font-semibold tracking-wide uppercase sm:text-sm',
+        'text-sm font-semibold tracking-tight sm:text-base',
         tone === 'primary' ? 'text-primary' : 'text-muted-foreground',
       )}
     >
@@ -43,7 +44,7 @@ export function Section({
   return (
     <section
       className={cn(
-        tinted && 'bg-gradient-subtle border-border border-y',
+        tinted && 'bg-secondary',
         className,
       )}
       {...rest}
@@ -51,10 +52,10 @@ export function Section({
       <div
         className={cn(
           'container mx-auto px-4 sm:px-6',
-          narrow ? 'py-10' : 'py-20',
+          narrow ? 'py-12' : 'py-24 sm:py-28',
         )}
       >
-        {children}
+        <Reveal>{children}</Reveal>
       </div>
     </section>
   )
@@ -85,7 +86,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        'max-w-2xl space-y-3',
+        'max-w-3xl space-y-4',
         centered && 'mx-auto text-center',
         className,
       )}
@@ -93,13 +94,13 @@ export function SectionHeading({
       <Eyebrow>{eyebrow}</Eyebrow>
       <h2
         id={id}
-        className="text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+        className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
       >
         {title}
-        {titleTail && <span className="text-primary">{titleTail}</span>}
+        {titleTail && <span className="text-muted-foreground">{titleTail}</span>}
       </h2>
       {subtitle && (
-        <p className="text-muted-foreground text-lg">{subtitle}</p>
+        <p className="text-muted-foreground text-xl">{subtitle}</p>
       )}
     </div>
   )

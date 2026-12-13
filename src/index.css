@@ -16,8 +16,9 @@
       @fontsource-variable/geist package is still in package.json but is no
       longer imported here.
     */
-    --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
-        'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+        'SF Pro Text', 'Inter', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue',
+        Arial, 'Noto Sans', sans-serif;
     --font-heading: var(--font-sans);
 
     --color-sidebar-ring: var(--sidebar-ring);
@@ -63,9 +64,9 @@
     --color-warning-soft: var(--warning-soft);
 
     /* Brand shadows -- these generate shadow-soft / shadow-elegant / shadow-glow. */
-    --shadow-soft: 0 4px 20px -8px #0066ca2e;
-    --shadow-elegant: 0 20px 50px -20px #0053a547;
-    --shadow-glow: 0 0 40px #009ffb59;
+    --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.06);
+    --shadow-elegant: 0 12px 40px rgba(0, 0, 0, 0.10);
+    --shadow-glow: 0 0 40px rgba(0, 113, 227, 0.25);
 
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
@@ -76,75 +77,64 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Apple-inspired neutral palette: near-white canvas, ink text, one blue accent. */
 :root {
-    --background: #f9fcff;
-    --foreground: #031222;
+    --background: #ffffff;
+    --foreground: #1d1d1f;
     --card: #ffffff;
-    --card-foreground: #031222;
+    --card-foreground: #1d1d1f;
     --popover: #ffffff;
-    --popover-foreground: #031222;
+    --popover-foreground: #1d1d1f;
 
-    --primary: #0066ca;
-    --primary-foreground: #f9fcff;
-    --primary-glow: #009ffb;
+    --primary: #0071e3;
+    --primary-foreground: #ffffff;
+    --primary-glow: #2997ff;
 
-    --secondary: #eaf3fb;
-    --secondary-foreground: #091b31;
-    --muted: #ebf3fa;
-    --muted-foreground: #5c6b7a;
-    --accent: #d9eeff;
-    --accent-foreground: #002d5e;
+    --secondary: #f5f5f7;
+    --secondary-foreground: #1d1d1f;
+    --muted: #f5f5f7;
+    --muted-foreground: #6e6e73;
+    --accent: #f0f6ff;
+    --accent-foreground: #0058b0;
 
-    /*
-      ACCESSIBILITY DEVIATION -- the brand red is #e62b34, which measures
-      4.29:1 against --background and 4.30:1 against #fcfcfc: below the 4.5:1
-      WCAG AA floor for normal text. It is used here almost entirely AS TEXT
-      (form errors, AdminError, the destructive button variant, which is a
-      tinted background with coloured text), so the token is darkened to
-      #cf1f27 -> 5.26:1 on --background. The exact brand red is kept as
-      --destructive-brand for decorative fills that carry no text.
-    */
-    --destructive: #cf1f27;
+    /* Text-safe red (AA on white); the brand red stays for decorative fills. */
+    --destructive: #d70015;
     --destructive-brand: #e62b34;
-    --destructive-foreground: #fcfcfc;
+    --destructive-foreground: #ffffff;
 
-    /*
-      Same story for success and warning: #04ab62 is 2.91:1 as text and 3.00:1
-      under white, #e49e22 is 2.21:1 as text. Both are kept verbatim for fills,
-      dots and borders; the `-strong` variants are what text may use.
-    */
-    --success: #04ab62;
-    --success-strong: #077141;
-    --success-soft: #e6f7ef;
-    --warning: #e49e22;
+    /* Fills/dots use the base; text uses -strong for AA contrast. */
+    --success: #30a14e;
+    --success-strong: #1d7a37;
+    --success-soft: #eaf7ee;
+    --warning: #ff9f0a;
     --warning-strong: #8a5d00;
-    --warning-soft: #fdf3e2;
+    --warning-soft: #fff5e0;
 
-    --border: #dee6ec;
-    --input: #dee6ec;
-    --ring: #0066ca;
-    --radius: 0.875rem;
+    --border: #e5e5ea;
+    --input: #d2d2d7;
+    --ring: #0071e3;
+    --radius: 1rem;
 
-    --chart-1: #f05100;
-    --chart-2: #009588;
-    --chart-3: #104e64;
-    --chart-4: #fcbb00;
-    --chart-5: #f99c00;
+    --chart-1: #0071e3;
+    --chart-2: #30a14e;
+    --chart-3: #6e6e73;
+    --chart-4: #ff9f0a;
+    --chart-5: #af52de;
 
-    --sidebar: #f9fcff;
-    --sidebar-foreground: #031222;
-    --sidebar-primary: #0066ca;
-    --sidebar-primary-foreground: #f9fcff;
-    --sidebar-accent: #d9eeff;
-    --sidebar-accent-foreground: #002d5e;
-    --sidebar-border: #dee6ec;
-    --sidebar-ring: #0066ca;
+    --sidebar: #f5f5f7;
+    --sidebar-foreground: #1d1d1f;
+    --sidebar-primary: #0071e3;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f0f6ff;
+    --sidebar-accent-foreground: #0058b0;
+    --sidebar-border: #e5e5ea;
+    --sidebar-ring: #0071e3;
 
-    /* Brand signature gradients and motion -- kept as tokens, never inlined. */
-    --gradient-hero: linear-gradient(135deg, #0053a5 0%, #008cdd 100%);
-    --gradient-subtle: linear-gradient(180deg, #f9fcff, #e8f3fd);
-    --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Gradient tokens kept by name so existing utilities keep working. */
+    --gradient-hero: linear-gradient(180deg, #fbfbfd 0%, #f5f5f7 100%);
+    --gradient-subtle: linear-gradient(180deg, #fbfbfd, #f5f5f7);
+    --gradient-primary: linear-gradient(135deg, #1d1d1f, #3a3a3d);
+    --transition-smooth: all 0.4s cubic-bezier(0.28, 0.11, 0.32, 1);
 }
 
 .dark {
@@ -210,6 +200,46 @@
     @apply bg-background text-foreground;
     }
   html {
-    @apply font-sans;
+    @apply font-sans antialiased;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    }
+  h1, h2, h3 {
+    letter-spacing: -0.022em;
+    }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 25%, transparent);
+    }
+}
+
+/* Scroll-reveal: fade + rise, driven by the Reveal component. */
+@utility reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 0.9s cubic-bezier(0.28, 0.11, 0.32, 1),
+        transform 0.9s cubic-bezier(0.28, 0.11, 0.32, 1);
+    &[data-visible='true'] {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+}
+
+@utility animate-fade-up {
+    animation: fade-up 1s cubic-bezier(0.28, 0.11, 0.32, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .animate-fade-up {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
     }
 }

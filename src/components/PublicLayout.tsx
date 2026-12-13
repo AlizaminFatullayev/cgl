@@ -27,15 +27,15 @@ export function PublicLayout() {
   // noticeably longer than English and would otherwise force a second row.
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
-      'transition-smooth rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap xl:px-4',
+      'transition-smooth rounded-full px-3 py-2 text-[0.8125rem] font-normal whitespace-nowrap xl:px-4',
       isActive
-        ? 'bg-accent text-accent-foreground'
-        : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground',
+        ? 'text-foreground font-medium'
+        : 'text-muted-foreground hover:text-foreground',
     )
 
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="border-border/60 bg-background/80 sticky top-0 z-50 w-full border-b backdrop-blur-xl">
+      <header className="border-border/50 bg-background/72 sticky top-0 z-50 w-full border-b backdrop-saturate-180 backdrop-blur-2xl">
         <nav className="container mx-auto flex flex-wrap items-center gap-1 px-4 py-3 sm:px-6">
           <Link to="/" className="mr-4 flex min-h-11 items-center md:min-h-0">
             <HeaderLogo />
@@ -88,7 +88,7 @@ export function PublicLayout() {
                   to="/register"
                   className={cn(
                     buttonVariants({ size: 'sm' }),
-                    'shadow-soft rounded-full px-3 whitespace-nowrap',
+                    'rounded-full px-4 whitespace-nowrap',
                   )}
                 >
                   {t('common:register')}

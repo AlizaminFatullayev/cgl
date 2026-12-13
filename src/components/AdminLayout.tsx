@@ -14,7 +14,7 @@ export function AdminLayout() {
   return (
     <div className="space-y-8">
       {/* Same pill language as the public and customer shells -- one product. */}
-      <nav className="border-border/60 bg-secondary/50 flex flex-wrap gap-1 rounded-2xl border p-1.5">
+      <nav className="bg-secondary flex flex-wrap gap-1 rounded-full p-1">
         {ADMIN_NAV.map((item) => (
           <NavLink
             key={item.to}
@@ -24,7 +24,7 @@ export function AdminLayout() {
               cn(
                 'transition-smooth rounded-full px-4 py-2 text-sm font-medium',
                 isActive
-                  ? 'bg-card text-primary shadow-soft'
+                  ? 'bg-card text-foreground shadow-soft'
                   : 'text-muted-foreground hover:text-foreground',
               )
             }

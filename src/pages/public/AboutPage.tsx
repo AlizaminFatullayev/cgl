@@ -45,7 +45,7 @@ export function AboutPage() {
           {STATS.map((stat) => (
             <Card
               key={stat.key}
-              className="border-border/60 shadow-soft transition-smooth hover:shadow-elegant"
+              className="bg-secondary ring-0 shadow-none transition-smooth hover:shadow-elegant hover:-translate-y-1"
             >
               <CardContent className="space-y-2 pt-6">
                 <span className="bg-accent text-accent-foreground flex size-10 items-center justify-center rounded-xl">
